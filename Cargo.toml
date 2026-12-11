@@ -2,7 +2,14 @@
 name = "docker-rust"
 authors = ["Dino Fancellu"]
 version = "0.5.0"
-edition = "2021"
+edition = "2024"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
 
 [dependencies]
-chrono = "0.4.34"
+chrono = "0.4.46"
